@@ -1,4 +1,37 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><search><entry><title>PySide6 QMenu、QMenuBar、QContextMenuEvent 菜单栏、右键菜单</title><url>/post/learn-qt/27-qmenu-widget/</url><categories><category>后端技术</category><category>PySide6</category></categories><tags><tag>Python</tag><tag>PySide6</tag><tag>GUI</tag><tag>QMenu</tag><tag>QMenuBar</tag><tag>QContextMenuEvent</tag></tags><content type="html"><![CDATA[  
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><search><entry><title>PPySide6 QListView + QStringListModel 列表视图</title><url>/post/learn-qt/31-qlistview-qstringlistmodel/</url><categories><category>后端技术</category><category>PySide6</category></categories><tags><tag>Python</tag><tag>PySide6</tag><tag>GUI</tag><tag>QListView</tag><tag>QStringListModel</tag></tags><content type="html">  
+前言 QListWidget 是一个将数据与视图耦合在一起的控件，与之对应的视图 QListView和模型 QStringListModel。
+Qt 推荐的 Model/View（模型 - 视图）架构，把数据层和展示层拆开：
+Model（模型）：负责存储、管理数据； View（视图）：只负责渲染展示、交互； 数据改动，视图自动刷新，不需要手动 clear、addItem 重绘。 组件介绍 QListView
+视图控件，只负责展示模型数据，不持有数据本身：
+setModel(model)：绑定模型 信号：clicked、doubleClicked、selectionModel().selectionChanged 可配置选择模式、是否允许编辑、图标大小、布局方向等 QStringListModel
+只存一维字符串列表，单列结构，开箱支持编辑、增删行，接口简单：
+setStringList(list)：批量灌入字符串列表 stringList()：取出当前全部字符串 index(row, col=0)：获取行对应的 QModelIndex setData(index, value)：修改指定行文本 insertRows() / removeRows()：插入、删除行 两者结合的示例：
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 65 66 67 68 69 70 71 72 73 import sys from PySide6.QtCore import QStringListModel from PySide6.QtWidgets import ( QAbstractItemView, QApplication, QHBoxLayout, QLabel, QListView, QPushButton, QVBoxLayout, QWidget, ) class MyWindow(QWidget): def __init__(self): …  </content></entry><entry><title>PySide6 ModelView 理论：Model、View、Delegate 三者职责，和普通控件区别</title><url>/post/learn-qt/30-qmodelview/</url><categories><category>后端技术</category><category>PySide6</category></categories><tags><tag>Python</tag><tag>PySide6</tag><tag>GUI</tag><tag>ModelView</tag></tags><content type="html">  
+前言 ModelView 不是某个控件，而是一套数据与显示分离的设计范式，即解耦，是 Qt 核心架构之一。
+传统控件：数据存在控件内部，控件自己管存储、自己管绘制、自己管编辑。 ModelView：数据单独放在 Model 里，View 只负责展示，不存数据；同一个 Model 可以挂载多个 View，多视图自动同步。 简单地说，Model、View、Delegate 三者职责如下：
+Model：管数据，数据从哪里来、怎么读、怎么改 View：管布局展示，以表格、列表、树形哪种形式呈现 Delegate：管单元格渲染与编辑器，每一个条目长什么样、点进去怎么编辑 职责 Model 是数据层，唯一数据源，负责存储、检索、修改数据，内置的 QAbstractItemModel、QStandardItemModel、QSqlTableModel、QFileSystemModel 等，分别对应不同的数据类型和场景。
+持有、管理原始数据，可以是内存列表、数据库、文件、接口返回数据等。 对外提供统一访问接口：data()、setData()、rowCount()、columnCount()、headerData() 维护数据索引 QModelIndex：定位某一行某一列节点 数据变更时发射信号（dataChanged、rowsInserted），通知所有绑定的 View 刷新 不关心数据长什么样、怎么画、怎么编辑，完全和 UI 无关 View 是视图层，负责展示数据，内置的 QTableView、QListView、QTreeWidget 等，分别对应不同的布局形式，本身不存储任何业务数据。
+接收 Model 发来的 QModelIndex，按自身布局规则排列单元格 处理基础交互：选中、滚动、鼠标点击、键盘导航、表头控制 请求 Delegate 绘制 / 创建编辑器 转发用户操作给 Delegate，再回写给 Model 决定整体外观：行高、列宽、是否显示网格、选择模式等 Delegate 是执行层，负责根据 Model 提供的数据，绘制单元格、创建编辑器、处理用户操作等。
+paint()：绘制单元格静态内容，包括文字、颜色、进度条、图片、按钮等。 createEditor()：创建编辑控件，如 QLineEdit、QComboBox、QSpinBox、日期选择器等。 …  </content></entry><entry><title>PySide6 QStatusBar 状态栏，消息提示</title><url>/post/learn-qt/29-qstatusbar/</url><categories><category>后端技术</category><category>PySide6</category></categories><tags><tag>Python</tag><tag>PySide6</tag><tag>GUI</tag><tag>QStatusBar</tag></tags><content type="html"><![CDATA[  
+前言 使用桌面软件时，窗口底部那一行用来展示状态、提示文字、进度的区域，就是状态栏 QStatusBar。
+本文带你从零使用 QStatusBar，包含临时消息、清除消息、永久控件（状态文字、进度条），附带完整可直接运行代码，还有常见的左右布局区别说明。
+QStatusBar QStatusBar 是 Qt 提供的状态栏组件，一般通过 QMainWindow 使用，支持：
+临时消息：showMessage() 显示提示文字，超时自动消失 永久控件：在状态栏左右两侧放 QLabel、QProgressBar 等常驻控件 消息监听：messageChanged 信号追踪临时消息变化 示例一 临时消息、立即清除、消息变化信号：
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 import sys from PySide6.QtWidgets import ( QApplication, QMainWindow, QPlainTextEdit, QPushButton, QVBoxLayout, QWidget, ) class MyWindow(QMainWindow): def __init__(self): super().__init__() self.setWindowTitle(&amp;#34;QStatusBar 临时消息演示&amp;#34;) self.resize(560, 300) box = QVBoxLayout() box.addWidget(QPlainTextEdit(&amp;#34;中央编辑区&amp;#34;)) show = QPushButton(&amp;#34;showMessage() 显示 3 秒提示&amp;#34;) show.clicked.connect( lambda: self.statusBar().showMessage(&amp;#34;文件已保存&amp;#34;, 3000) ) clear = QPushButton(&amp;#34;clearMessage() 立即清除&amp;#34;) …  ]]></content></entry><entry><title>PySide6 QToolBar 工具栏，添加图标按钮</title><url>/post/learn-qt/28-qtoolbar/</url><categories><category>后端技术</category><category>PySide6</category></categories><tags><tag>Python</tag><tag>PySide6</tag><tag>GUI</tag><tag>QToolBar</tag></tags><content type="html"><![CDATA[  
+前言 做桌面客户端的时候，工具栏（QToolBar）是标配。顶部放一排快捷按钮，搭配图标，比菜单栏更直观。
+本文带你从零搭建 QToolBar，包含图标按钮、文字按钮、分割线、下拉菜单按钮，附带完整可直接运行代码，还有常见踩坑说明。
+QToolBar QToolBar 是 Qt 提供的工具栏组件，一般放在主窗口 QMainWindow 上，支持：
+图标按钮、文字、图标 + 文字、分割线、下拉菜单、可拖动悬浮 可以停靠在窗口上、下、左、右四个方向 可以自定义按钮样式，如图标大小、文字大小、背景颜色等（通过 QStyle） 示例一 图标按钮、文字按钮、分割线、下拉菜单按钮
+1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 import sys from PySide6.QtCore import Qt from PySide6.QtWidgets import ( QApplication, QLabel, QMainWindow, QMenu, QStyle, QToolBar, QToolButton, ) class MyWindow(QMainWindow): def __init__(self): super().__init__() self.setWindowTitle(&amp;#34;QToolBar 演示&amp;#34;) self.resize(600, 300) self.status = QLabel(&amp;#34;点击工具栏按钮查看效果&amp;#34;) self.setCentralWidget(self.status) toolbar = QToolBar(&amp;#34;工具栏&amp;#34;) self.addToolBar(toolbar) style = QApplication.style() icon_button = QToolButton() …  ]]></content></entry><entry><title>Z-Score（标准分）：公众号每日收入分析</title><url>/post/learn-algo/z-score/</url><categories><category>算法</category><category>统计分析</category></categories><tags><tag>统计学</tag><tag>数据处理</tag></tags><content type="html"><![CDATA[  
+Z-Score 是统计学里最经典的标准化手段，具备简单、可解释等特性，适用于风控、时序告警、制造业设备监控、机器学习相关应用的场景中。
+什么是 Z-Score Z-Score，又叫Z 分数 / 标准分，它把原始数值，转换成“距离均值有多少个标准差”，实现无量纲化。
+无量纲化：去掉指标自带的单位，让不同量纲的数据可以放在一起比较、计算。
+Z-Score 计算公式为：
+$$ z = \frac{x - \mu}{\sigma} $$ $x$：原始观测值 $\mu$：总体均值 $\sigma$：总体标准差 总体标准差无法计算时，使用样本标准差估计。
+Z-Score 的解读：
+$z = 0$：当前值刚好等于均值 $z &gt; 0$：当前值高于均值 $z &lt; 0$：当前值低于均值 $|z|$ 越大，偏离群体中心越远 每日收入 Z-Score 解析 开通微信公众号流量主也有 1 个月了，结合 Z-Score，我想分析下每日收入的高低，以下最近 29 日的收入数据：
+2026-11-01 ~ 2026-11-29
+1 2 3 4 5 6 7 8 earnings = [ 0.50, 0.28, 0.29, 0.17, 0.24, 0.36, 0.13, 0.38, 0.46, 0.60, 0.05, 0.13, 0.07, 0.12, 0.05, 0.08, 0.12, 0.07, 0.11, 0.06, 0.01, 0.01, 0.11, 0.08, 0.25, 0.13, 0.08, 0.05, 0.02, ] 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 56 57 58 59 60 61 62 63 64 import statistics import matplotlib.pyplot as plt plt.rcParams[&amp;#34;font.sans-serif&amp;#34;] = [&amp;#34;PingFang SC&amp;#34;, &amp;#34;Arial Unicode MS&amp;#34;, …  ]]></content></entry><entry><title>PySide6 QMenu、QMenuBar、QContextMenuEvent 菜单栏、右键菜单</title><url>/post/learn-qt/27-qmenu-widget/</url><categories><category>后端技术</category><category>PySide6</category></categories><tags><tag>Python</tag><tag>PySide6</tag><tag>GUI</tag><tag>QMenu</tag><tag>QMenuBar</tag><tag>QContextMenuEvent</tag></tags><content type="html"><![CDATA[  
 菜单是桌面应用的标配交互组件：顶部菜单栏收纳全部功能入口，右键菜单提供上下文快捷操作。
 PySide6 通过 QMenuBar（菜单栏）、QMenu（菜单）、QAction（动作项）三者配合实现菜单系统，而右键菜单则通过重写 contextMenuEvent() 来触发。
 QMenuBar 与 QMenu 介绍 QMenuBar 是窗口顶部的菜单栏，QMenu 是点击菜单名后弹出的下拉菜单，三者关系：

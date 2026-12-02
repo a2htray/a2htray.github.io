@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>ModelView on 快乐冲浪与生活</title><link>https://a2htray.github.io/tags/modelview/</link><description>Recent content in ModelView on 快乐冲浪与生活</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Wed, 02 Dec 2026 09:36:27 +0800</lastBuildDate><atom:link href="https://a2htray.github.io/tags/modelview/rss.xml" rel="self" type="application/rss+xml"/><item><title>PySide6 ModelView 理论：Model、View、Delegate 三者职责，和普通控件区别</title><link>https://a2htray.github.io/post/learn-qt/30-qmodelview/</link><pubDate>Wed, 02 Dec 2026 09:36:27 +0800</pubDate><guid>https://a2htray.github.io/post/learn-qt/30-qmodelview/</guid><description>&lt;p&gt;&lt;img src="https://a2htray.github.io/imgs/img-lazy-loading.gif" data-src="https://a2htray.github.io/imgs/learn-qt/cover30.png" alt="" /&gt;&lt;/p&gt;
+&lt;h2 id="前言"&gt;前言
+&lt;a class="header-anchor" href="#%e5%89%8d%e8%a8%80"&gt;&lt;/a&gt;
+&lt;/h2&gt;&lt;p&gt;ModelView 不是某个控件，而是一套&lt;strong&gt;数据与显示分离&lt;/strong&gt;的设计范式，即解耦，是 Qt 核心架构之一。&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;传统控件：&lt;strong&gt;数据存在控件内部&lt;/strong&gt;，控件自己管存储、自己管绘制、自己管编辑。&lt;/li&gt;
+&lt;li&gt;ModelView：&lt;strong&gt;数据单独放在 Model 里&lt;/strong&gt;，View 只负责展示，不存数据；同一个 Model 可以挂载多个 View，多视图自动同步。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;简单地说，Model、View、Delegate 三者职责如下：&lt;/p&gt;</description></item></channel></rss>
