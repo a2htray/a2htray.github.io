@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>QAbstractTableModel on 快乐冲浪与生活</title><link>https://a2htray.github.io/tags/qabstracttablemodel/</link><description>Recent content in QAbstractTableModel on 快乐冲浪与生活</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Sun, 06 Dec 2026 14:00:07 +0800</lastBuildDate><atom:link href="https://a2htray.github.io/tags/qabstracttablemodel/rss.xml" rel="self" type="application/rss+xml"/><item><title>PySide6 自定义 Model：继承 QAbstractTableModel，对接 Pandas 数据</title><link>https://a2htray.github.io/post/learn-qt/34-custom-data-model/</link><pubDate>Sun, 06 Dec 2026 14:00:07 +0800</pubDate><guid>https://a2htray.github.io/post/learn-qt/34-custom-data-model/</guid><description>&lt;p&gt;&lt;img src="https://a2htray.github.io/imgs/img-lazy-loading.gif" data-src="https://a2htray.github.io/imgs/learn-qt/cover34.png" alt="" /&gt;&lt;/p&gt;
+&lt;h2 id="前言"&gt;前言
+&lt;a class="header-anchor" href="#%e5%89%8d%e8%a8%80"&gt;&lt;/a&gt;
+&lt;/h2&gt;&lt;p&gt;&lt;code&gt;QStandardItemModel&lt;/code&gt;，上手简单，但有短板：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;数据存放在一个个 &lt;code&gt;QStandardItem&lt;/code&gt; 里面，和业务数据分离；&lt;/li&gt;
+&lt;li&gt;大批量数据时，内存开销更大；&lt;/li&gt;
+&lt;li&gt;数据本来就是 Pandas DataFrame，重复拷贝一份到 Item 里很冗余。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;code&gt;QAbstractTableModel&lt;/code&gt; 是抽象基类，只需要实现少量接口，直接把视图 “挂到” DataFrame 上：&lt;/p&gt;</description></item></channel></rss>

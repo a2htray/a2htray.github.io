@@ -1,7 +1,7 @@
 +++
 date = '2026-12-02T22:51:32+08:00'
 draft = false
-title = 'PPySide6 QListView + QStringListModel 列表视图'
+title = 'PySide6 QListView + QStringListModel 列表视图'
 categories = ['后端技术', 'PySide6']
 tags = ['Python', 'PySide6', 'GUI', 'QListView', 'QStringListModel']
 toc = true

@@ -1,4 +1,31 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GUI on 快乐冲浪与生活</title><link>https://a2htray.github.io/tags/gui/</link><description>Recent content in GUI on 快乐冲浪与生活</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Wed, 02 Dec 2026 22:51:32 +0800</lastBuildDate><atom:link href="https://a2htray.github.io/tags/gui/rss.xml" rel="self" type="application/rss+xml"/><item><title>PPySide6 QListView + QStringListModel 列表视图</title><link>https://a2htray.github.io/post/learn-qt/31-qlistview-qstringlistmodel/</link><pubDate>Wed, 02 Dec 2026 22:51:32 +0800</pubDate><guid>https://a2htray.github.io/post/learn-qt/31-qlistview-qstringlistmodel/</guid><description>&lt;p&gt;&lt;img src="https://a2htray.github.io/imgs/img-lazy-loading.gif" data-src="https://a2htray.github.io/imgs/learn-qt/cover31.png" alt="" /&gt;&lt;/p&gt;
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>GUI on 快乐冲浪与生活</title><link>https://a2htray.github.io/tags/gui/</link><description>Recent content in GUI on 快乐冲浪与生活</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Sun, 06 Dec 2026 14:00:07 +0800</lastBuildDate><atom:link href="https://a2htray.github.io/tags/gui/rss.xml" rel="self" type="application/rss+xml"/><item><title>PySide6 自定义 Model：继承 QAbstractTableModel，对接 Pandas 数据</title><link>https://a2htray.github.io/post/learn-qt/34-custom-data-model/</link><pubDate>Sun, 06 Dec 2026 14:00:07 +0800</pubDate><guid>https://a2htray.github.io/post/learn-qt/34-custom-data-model/</guid><description>&lt;p&gt;&lt;img src="https://a2htray.github.io/imgs/img-lazy-loading.gif" data-src="https://a2htray.github.io/imgs/learn-qt/cover34.png" alt="" /&gt;&lt;/p&gt;
+&lt;h2 id="前言"&gt;前言
+&lt;a class="header-anchor" href="#%e5%89%8d%e8%a8%80"&gt;&lt;/a&gt;
+&lt;/h2&gt;&lt;p&gt;&lt;code&gt;QStandardItemModel&lt;/code&gt;，上手简单，但有短板：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;数据存放在一个个 &lt;code&gt;QStandardItem&lt;/code&gt; 里面，和业务数据分离；&lt;/li&gt;
+&lt;li&gt;大批量数据时，内存开销更大；&lt;/li&gt;
+&lt;li&gt;数据本来就是 Pandas DataFrame，重复拷贝一份到 Item 里很冗余。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;code&gt;QAbstractTableModel&lt;/code&gt; 是抽象基类，只需要实现少量接口，直接把视图 “挂到” DataFrame 上：&lt;/p&gt;</description></item><item><title>PySide6 QTreeView + QStandardItemModel 树形结构</title><link>https://a2htray.github.io/post/learn-qt/33-qtreeview/</link><pubDate>Sun, 06 Dec 2026 10:46:38 +0800</pubDate><guid>https://a2htray.github.io/post/learn-qt/33-qtreeview/</guid><description>&lt;p&gt;&lt;img src="https://a2htray.github.io/imgs/img-lazy-loading.gif" data-src="https://a2htray.github.io/imgs/learn-qt/cover33.png" alt="" /&gt;&lt;/p&gt;
+&lt;p&gt;与 QTableView 相比，QTreeView 是一个树形结构的视图，用于展示层级结构的数据，使用的方式与 QTableView 相似。&lt;/p&gt;
+&lt;h2 id="前言"&gt;前言
+&lt;a class="header-anchor" href="#%e5%89%8d%e8%a8%80"&gt;&lt;/a&gt;
+&lt;/h2&gt;&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;QTreeView&lt;/strong&gt;：视图层，负责渲染树形、滚动、选中、展开折叠，本身不保存数据。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;QStandardItemModel&lt;/strong&gt;：标准模型，承载树的根、各级子节点，节点变化自动通知视图刷新。&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;QStandardItem&lt;/strong&gt;：树节点，一个 Item 就是一个树节点，可以携带文本、图标、复选框、自定义数据、控制是否可编辑。&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;对比 QTreeWidget：QTreeWidget 是控件自带数据，适合简单快速原型；QTreeView + Model 解耦更好，后续可以替换为自定义 &lt;code&gt;QAbstractItemModel&lt;/code&gt;，对接后端、懒加载大数据树。&lt;/p&gt;</description></item><item><title>PySide6 QTableView + QStandardItemModel 表格视图，增删改查</title><link>https://a2htray.github.io/post/learn-qt/32-qtableview/</link><pubDate>Sun, 06 Dec 2026 09:51:14 +0800</pubDate><guid>https://a2htray.github.io/post/learn-qt/32-qtableview/</guid><description>&lt;p&gt;&lt;img src="https://a2htray.github.io/imgs/img-lazy-loading.gif" data-src="https://a2htray.github.io/imgs/learn-qt/cover32.png" alt="" /&gt;&lt;/p&gt;
+&lt;h2 id="前言"&gt;前言
+&lt;a class="header-anchor" href="#%e5%89%8d%e8%a8%80"&gt;&lt;/a&gt;
+&lt;/h2&gt;&lt;p&gt;在 PySide6 中，不使用 &lt;code&gt;QTableWidget&lt;/code&gt; 控件，而使用 &lt;code&gt;Model/View&lt;/code&gt; 的数据交互形式，即：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;QTableView&lt;/code&gt; 负责数据的展示&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;QStandardItemModel&lt;/code&gt; 负责数据的存储和管理，天然支持增、删、改、查&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;QStandardItem&lt;/code&gt; 负责数据的单元格，可以是文本、数字、日期等&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;该交互形式的优势在于：&lt;/p&gt;</description></item><item><title>PySide6 QListView + QStringListModel 列表视图</title><link>https://a2htray.github.io/post/learn-qt/31-qlistview-qstringlistmodel/</link><pubDate>Wed, 02 Dec 2026 22:51:32 +0800</pubDate><guid>https://a2htray.github.io/post/learn-qt/31-qlistview-qstringlistmodel/</guid><description>&lt;p&gt;&lt;img src="https://a2htray.github.io/imgs/img-lazy-loading.gif" data-src="https://a2htray.github.io/imgs/learn-qt/cover31.png" alt="" /&gt;&lt;/p&gt;
 &lt;h2 id="前言"&gt;前言
 &lt;a class="header-anchor" href="#%e5%89%8d%e8%a8%80"&gt;&lt;/a&gt;
 &lt;/h2&gt;&lt;p&gt;&lt;code&gt;QListWidget&lt;/code&gt; 是一个将数据与视图耦合在一起的控件，与之对应的视图 &lt;code&gt;QListView&lt;/code&gt;和模型 &lt;code&gt;QStringListModel&lt;/code&gt;。&lt;/p&gt;

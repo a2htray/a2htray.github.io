@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>QTableView on 快乐冲浪与生活</title><link>https://a2htray.github.io/tags/qtableview/</link><description>Recent content in QTableView on 快乐冲浪与生活</description><generator>Hugo</generator><language>zh-CN</language><lastBuildDate>Sun, 06 Dec 2026 09:51:14 +0800</lastBuildDate><atom:link href="https://a2htray.github.io/tags/qtableview/rss.xml" rel="self" type="application/rss+xml"/><item><title>PySide6 QTableView + QStandardItemModel 表格视图，增删改查</title><link>https://a2htray.github.io/post/learn-qt/32-qtableview/</link><pubDate>Sun, 06 Dec 2026 09:51:14 +0800</pubDate><guid>https://a2htray.github.io/post/learn-qt/32-qtableview/</guid><description>&lt;p&gt;&lt;img src="https://a2htray.github.io/imgs/img-lazy-loading.gif" data-src="https://a2htray.github.io/imgs/learn-qt/cover32.png" alt="" /&gt;&lt;/p&gt;
+&lt;h2 id="前言"&gt;前言
+&lt;a class="header-anchor" href="#%e5%89%8d%e8%a8%80"&gt;&lt;/a&gt;
+&lt;/h2&gt;&lt;p&gt;在 PySide6 中，不使用 &lt;code&gt;QTableWidget&lt;/code&gt; 控件，而使用 &lt;code&gt;Model/View&lt;/code&gt; 的数据交互形式，即：&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;code&gt;QTableView&lt;/code&gt; 负责数据的展示&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;QStandardItemModel&lt;/code&gt; 负责数据的存储和管理，天然支持增、删、改、查&lt;/li&gt;
+&lt;li&gt;&lt;code&gt;QStandardItem&lt;/code&gt; 负责数据的单元格，可以是文本、数字、日期等&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;该交互形式的优势在于：&lt;/p&gt;</description></item></channel></rss>
